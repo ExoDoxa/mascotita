@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>Personalizar</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <header>
+    <canvas id="title" class="pix" aria-label="Personalizar"></canvas>
+  </header>
+
+  <section class="preview">
+    <canvas id="preview" class="pix" width="216" height="216" aria-label="Vista previa"></canvas>
+  </section>
+
+  <section>
+    <label for="name">Nombre</label>
+    <input id="name" type="text" maxlength="16" autocomplete="off" spellcheck="false">
+  </section>
+
+  <section>
+    <span class="label">¿Quién es?</span>
+    <div class="row" id="species">
+      <button type="button" data-species="cat">Gatito</button>
+      <button type="button" data-species="dog">Perrito</button>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">Colores</span>
+    <div class="swatches" id="swatches"></div>
+    <div class="row custom">
+      <label class="picker">Color propio <input id="color" type="color"></label>
+      <button type="button" id="clearColor">Quitar</button>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">Tamaño</span>
+    <div class="row" id="sizes">
+      <button type="button" data-size="2">Pequeñita</button>
+      <button type="button" data-size="3">Normal</button>
+      <button type="button" data-size="4">Grandota</button>
+    </div>
+  </section>
+
+  <footer>
+    <p><kbd>Ctrl</kbd>+<kbd>Z</kbd> rebobina tu último cambio.</p>
+    <p class="quiet">Sin internet. Solo ve lo que pasa en su ventanita.</p>
+  </footer>
+
+  <script src="../shared/font.js"></script>
+  <script src="../shared/art.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

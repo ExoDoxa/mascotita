@@ -1,0 +1,71 @@
+{
+  "name": "mascotita",
+  "productName": "Mascotita",
+  "version": "1.0.0",
+  "description": "Una mascota tierna que vive en tu escritorio. Sin internet y sin leer nada fuera de su ventana.",
+  "author": "ExoDoxa",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "icons": "node build/make-icons.js",
+    "dist": "npm run icons && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.exodoxa.mascotita",
+    "productName": "Mascotita",
+    "copyright": "Hecha con cariño por ExoDoxa",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "personal.json"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": [
+      "es",
+      "es-419",
+      "en-US"
+    ],
+    "win": {
+      "icon": "src/assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mascotita",
+      "installerLanguages": [
+        "es_ES"
+      ],
+      "language": "3082",
+      "artifactName": "Mascotita-Instalador-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Mascotita-Portable-${version}.${ext}"
+    }
+  }
+}

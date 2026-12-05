@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>Mascotita</title>
+  <link rel="stylesheet" href="pet.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <!-- Recibe lo que ella escribe SOLO cuando esta ventana tiene el foco. No se guarda. -->
+  <textarea id="typing" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escríbele a tu mascota"></textarea>
+  <script src="../shared/font.js"></script>
+  <script src="../shared/art.js"></script>
+  <script src="../shared/engine.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>

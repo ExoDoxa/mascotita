@@ -1,0 +1,105 @@
+:root {
+  --ink: #2b2233;
+  --paper: #fff6ec;
+  --card: #fffaf2;
+  --pink: #ff6fae;
+  --blue: #3d5afe;
+  --sun: #ffd84d;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 14px/1.35 "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+body { padding: 14px 18px 12px; }
+.pix { image-rendering: pixelated; display: block; }
+header { display: flex; justify-content: center; margin-bottom: 6px; }
+section { margin: 10px 0; }
+.preview {
+  display: flex;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 7px, #f3e6d6 7px 8px),
+    repeating-linear-gradient(90deg, transparent 0 7px, #f3e6d6 7px 8px),
+    var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--pink);
+  padding: 4px 0;
+}
+label, .label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+input[type=text] {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 7px 10px;
+  border: 3px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  outline: none;
+  box-shadow: 3px 3px 0 var(--ink);
+  user-select: text;
+}
+input[type=text]:focus { box-shadow: 3px 3px 0 var(--blue); }
+.row { display: flex; gap: 8px; align-items: center; }
+button {
+  flex: 1;
+  font: inherit;
+  padding: 7px 6px;
+  border: 3px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+button:hover { background: #fff0d8; }
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+button.on { background: var(--sun); }
+button:focus-visible, input:focus-visible { outline: 2px dashed var(--blue); outline-offset: 2px; }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 10px; }
+.swatches button {
+  height: 34px;
+  padding: 0;
+  position: relative;
+}
+.swatches button.on::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--ink);
+}
+.custom .picker {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+input[type=color] {
+  width: 44px;
+  height: 30px;
+  border: 3px solid var(--ink);
+  padding: 0;
+  background: var(--card);
+  cursor: pointer;
+}
+footer { margin-top: 14px; font-size: 13px; }
+footer p { margin: 3px 0; }
+.quiet { opacity: .65; font-weight: 500; }
+kbd {
+  font: inherit;
+  border: 2px solid var(--ink);
+  padding: 0 4px;
+  background: var(--card);
+}
